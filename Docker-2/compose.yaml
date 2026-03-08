@@ -1,0 +1,27 @@
+services:
+  app:
+    image: python:3.10.20-alpine3.22
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && python app.py"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  db:
+    image: redis:7.0.11-alpine3.18
+    volumes:
+      - redis_data:/data
+    networks:
+      - app_network
+
+volumes:
+  redis_data:
+
+networks:
+  app_network:
+  redis_network:

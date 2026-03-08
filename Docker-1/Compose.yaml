@@ -1,0 +1,27 @@
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    networks:
+      - nginx_network
+
+  db:
+    image: mysql
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+
+networks:
+  database:
+  nginx_network:
+
+volumes:
+  db_data:
+  nginx_data:
